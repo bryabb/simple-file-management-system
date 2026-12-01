@@ -36,4 +36,32 @@ app.post('/api/notes', (req, res) => {
   res.status(201).json(note);
 });
 
+app.put('/api/notes/:id', (req, res) => {
+  const { title, content = '' } = req.body ?? {};
+
+  if (typeof title !== 'string' || !title.trim() || typeof content !== 'string') {
+    return res.status(400).json({ error: 'A title is required, and content must be text.' });
+  }
+
+  const result = db
+    .prepare('UPDATE notes SET title = ?, content = ? WHERE id = ?')
+    .run(title.trim(), content, req.params.id);
+
+  if (result.changes === 0) {
+    return res.status(404).json({ error: 'Note not found.' });
+  }
+
+  res.json(db.prepare('SELECT * FROM notes WHERE id = ?').get(req.params.id));
+});
+
+app.delete('/api/notes/:id', (req, res) => {
+  const result = db.prepare('DELETE FROM notes WHERE id = ?').run(req.params.id);
+
+  if (result.changes === 0) {
+    return res.status(404).json({ error: 'Note not found.' });
+  }
+
+  res.status(204).end();
+});
+
 app.listen(PORT, () => console.log(`API running on http://localhost:${PORT}`));
