@@ -116,7 +116,33 @@ button.danger { background: #dc2626; }
 .actions { display: flex; gap: 8px; }
 .error { color: #dc2626; }
 .grid { list-style: none; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
-.card { background: #fff; padding: 16px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
-.card h2 { margin: 0 0 8px; font-size: 1.1rem; }
-.card p { white-space: pre-wrap; word-break: break-word; }
+.card {
+  background: #fff; 
+  padding: 16px; 
+  border-radius: 8px; 
+  box-shadow: 0 1px 4px rgba(0,0,0,.1);
+  height: 240px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.card h2 { 
+  margin: 0 0 8px; 
+  font-size: 1.1rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.card p { 
+  margin: 0;
+  overflow: hidden;
+  white-space: pre-wrap; 
+  word-break: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
+  -webkit-box-orient: vertical;
+}
+.card .actions { margin-top: auto; }
 </style>
