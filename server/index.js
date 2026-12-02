@@ -1,5 +1,7 @@
 import express from 'express';
 import Database from 'better-sqlite3';
+import path from 'path';
+import { fileURLToPath } from 'url';
 
 const app = express()
 const PORT = process.env.PORT || 3000;
@@ -62,6 +64,14 @@ app.delete('/api/notes/:id', (req, res) => {
   }
 
   res.status(204).end();
+});
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const clientDist = path.join(__dirname, '../client/dist');
+
+app.use(express.static(clientDist));
+app.get(/^(?!\/api).*/, (req, res) => {
+  res.sendFile(path.join(clientDist, 'index.html'));
 });
 
 app.listen(PORT, () => console.log(`API running on http://localhost:${PORT}`));
