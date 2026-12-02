@@ -78,8 +78,8 @@ onMounted(loadNotes)
     <h1>Notes</h1>
 
     <form class="form" @submit.prevent="saveNote">
-      <input v-model="title" placeholder="Title" required />
-      <textarea v-model="content" placeholder="Content" rows="4"></textarea>
+      <input v-model="title" placeholder="Untitled" required />
+      <textarea v-model="content" placeholder="Start writing..." rows="4"></textarea>
       <div class="actions">
         <button type="submit">{{ editingId ? 'Update note' : 'Add note' }}</button>
         <button v-if="editingId" type="button" class="secondary" @click="resetForm">
@@ -106,43 +106,76 @@ onMounted(loadNotes)
 </template>
 
 <style>
-body { margin: 0; font-family: system-ui, sans-serif; background: #f5f6fa; color: #222; }
-.app { max-width: 800px; margin: 0 auto; padding: 24px 16px; }
-.form { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
-input, textarea { padding: 10px; border: 1px solid #ccc; border-radius: 6px; font: inherit; }
-button { padding: 8px 14px; border: 0; border-radius: 6px; background: #4f46e5; color: #fff; cursor: pointer; font: inherit; }
-button.secondary { background: #e5e7eb; color: #222; }
-button.danger { background: #dc2626; }
-.actions { display: flex; gap: 8px; }
-.error { color: #dc2626; }
-.grid { list-style: none; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
-.card {
-  background: #fff; 
-  padding: 16px; 
-  border-radius: 8px; 
-  box-shadow: 0 1px 4px rgba(0,0,0,.1);
-  height: 240px;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  box-sizing: border-box;
+:root {
+  --text: #37352f;
+  --muted: #9b9a97;
+  --border: rgba(55, 53, 47, 0.16);
+  --hover: rgba(55, 53, 47, 0.06);
+  --accent: #2383e2;
+  --danger: #eb5757;
 }
-.card h2 { 
-  margin: 0 0 8px; 
-  font-size: 1.1rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.card p { 
+
+body {
   margin: 0;
-  overflow: hidden;
-  white-space: pre-wrap; 
-  word-break: break-word;
-  display: -webkit-box;
-  -webkit-line-clamp: 5;
-  line-clamp: 5;
+  font-family: ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  background: #fff;
+  color: var(--text);
+}
+.app { max-width: 900px; margin: 0 auto; padding: 64px 24px; }
+h1 { font-size: 2.5rem; font-weight: 700; margin: 0 0 24px; }
+
+.form {
+  display: flex; flex-direction: column; gap: 4px;
+  margin-bottom: 32px; padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+input, textarea {
+  border: none; outline: none; background: transparent;
+  padding: 6px 0; font: inherit; color: inherit; resize: none;
+}
+input { font-size: 1.4rem; font-weight: 600; }
+input::placeholder, textarea::placeholder { color: rgba(55, 53, 47, 0.35); }
+
+button {
+  padding: 6px 12px; border: none; border-radius: 4px;
+  background: var(--accent); color: #fff;
+  cursor: pointer; font: inherit; font-size: 0.9rem;
+}
+button:hover { filter: brightness(0.95); }
+button.secondary { background: transparent; color: var(--muted); }
+button.secondary:hover { background: var(--hover); color: var(--text); }
+button.danger { background: transparent; color: var(--danger); }
+button.danger:hover { background: rgba(235, 87, 87, 0.1); }
+.actions { display: flex; gap: 4px; }
+.error { color: var(--danger); }
+
+.grid {
+  list-style: none; padding: 0; display: grid; gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+.card {
+  height: 220px; box-sizing: border-box; overflow: hidden;
+  display: flex; flex-direction: column;
+  padding: 16px; background: #fff;
+  border: 1px solid var(--border); border-radius: 6px;
+  transition: background 0.15s, box-shadow 0.15s;
+}
+.card:hover {
+  background: rgba(55, 53, 47, 0.03);
+  box-shadow: rgba(15, 15, 15, 0.05) 0 2px 6px;
+}
+.card h2 {
+  margin: 0 0 8px; font-size: 1.05rem; font-weight: 600;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.card p {
+  margin: 0; line-height: 1.5; color: rgba(55, 53, 47, 0.75);
+  overflow: hidden; white-space: pre-wrap; word-break: break-word;
+  display: -webkit-box; -webkit-line-clamp: 4; line-clamp: 4;
   -webkit-box-orient: vertical;
 }
-.card .actions { margin-top: auto; }
+
+.card .actions { margin-top: auto; opacity: 0; transition: opacity 0.15s; }
+.card:hover .actions, .card:focus-within .actions { opacity: 1; }
+@media (hover: none) { .card .actions { opacity: 1; } }
 </style>
